@@ -205,4 +205,28 @@ body.inner-page .welcome-only{display:none}
   }).catch(function(){});
 })();
 </script>
+  <script>
+async function rppSendReset() {
+  const email = prompt("Enter your registered email:");
+  if (!email) return;
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://rpp-young-stars-community-1br6.vercel.app/portal/"
+  });
+
+  alert(error ? error.message : "Check your email for the password reset link.");
+}
+
+async function rppUpdatePassword() {
+  const password = prompt("Enter your new password (minimum 8 characters):");
+  if (!password || password.length < 8) {
+    alert("Password must be at least 8 characters.");
+    return;
+  }
+
+  const { error } = await db.auth.updateUser({ password });
+
+  alert(error ? error.message : "Your password has been updated successfully.");
+}
+  </script>
 </body></html>
